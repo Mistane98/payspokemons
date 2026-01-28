@@ -1,0 +1,25 @@
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+
+.neon-card {
+  box-shadow:
+    0 0 10px rgba(34, 211, 238, 0.4),
+    0 0 20px rgba(34, 211, 238, 0.3),
+    0 0 40px rgba(34, 211, 238, 0.2);
+}
+
+.neon-card:hover {
+  box-shadow:
+    0 0 15px rgba(34, 211, 238, 0.8),
+    0 0 35px rgba(34, 211, 238, 0.6),
+    0 0 60px rgba(34, 211, 238, 0.5);
+}
+

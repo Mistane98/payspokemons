@@ -1,0 +1,65 @@
+<div class="pokemon-container">
+  <h1>Liste des pokémons</h1>
+
+  <!-- Filtres -->
+  <div *ngIf="!loading && !error" class="filters">
+    <div class="field">
+      <label for="search">Recherche</label>
+      <input
+        id="search"
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onFiltersChange()"
+        placeholder="Rechercher un pokémon..."
+      >
+    </div>
+
+    <div class="field field-inline">
+      <div class="count">
+        {{ filteredPokemons.length }} pokémons
+      </div>
+    </div>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="loading">
+    <p>Chargement des pokémons...</p>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Grille de Pokémons -->
+  <div *ngIf="!loading && !error" class="pokemon-grid">
+    <a
+      *ngFor="let pokemon of pagedPokemons; trackBy: trackByName"
+      class="pokemon-card"
+      [routerLink]="['/pokemons', pokemon.name]"
+      (mouseenter)="prefetchDetail(pokemon.name)"
+    >
+      <div class="pokemon-thumb">
+        <img [src]="pokemon.image" [alt]="pokemon.name" loading="lazy">
+      </div>
+
+      <div class="pokemon-info">
+        <h2>{{ pokemon.name }}</h2>
+        <button
+          (click)="toggleFavoriPokemon(pokemon); $event.stopPropagation()"
+          class="text-2xl hover:scale-125 transition-transform"
+          title="Ajouter aux favoris"
+        >
+          {{ isFavoriPokemon(pokemon) ? '⭐' : '☆' }}
+        </button>
+      </div>
+    </a>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading && !error && totalPages > 1" class="pagination">
+    <button type="button" (click)="prevPage()" [disabled]="currentPage === 1">Précédent</button>
+    <div class="page-info">Page {{ currentPage }} / {{ totalPages }}</div>
+    <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">Suivant</button>
+  </div>
+</div>

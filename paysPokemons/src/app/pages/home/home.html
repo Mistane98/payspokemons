@@ -1,0 +1,120 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+
+  <!-- HERO -->
+  <section class="text-center py-16 px-4">
+    <h1 class="text-5xl font-extrabold text-gray-800 mb-6">
+      🌐 Angular API REST Dashboard
+    </h1>
+    <p class="max-w-3xl mx-auto text-gray-600 text-lg">
+      Application pédagogique développée avec <span class="font-semibold text-blue-600">Angular 19</span>,
+      utilisant des <span class="font-semibold text-indigo-600">API REST publiques</span>
+      pour explorer le monde et l’univers Pokémon.
+    </p>
+  </section>
+
+  <!-- CARTES MODULES -->
+  <section class="max-w-7xl mx-auto px-4 grid gap-8 md:grid-cols-3 mb-16">
+
+    <!-- Pays -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-blue-500 hover:-translate-y-1 transition">
+      <div class="text-4xl mb-4">🌍</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">
+        Pays du monde
+      </h2>
+      <p class="text-gray-600 text-sm mb-4">
+        Accédez à la liste complète des pays avec
+        population, capitale, superficie, coordonnées
+        géographiques et météo en temps réel.
+      </p>
+      <a
+        routerLink="/countries"
+        class="inline-block mt-2 text-blue-600 font-semibold hover:underline">
+        Explorer les pays →
+      </a>
+    </div>
+
+    <!-- Pokémons -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-red-500 hover:-translate-y-1 transition">
+      <div class="text-4xl mb-4">🧬</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">
+        Pokémons
+      </h2>
+      <p class="text-gray-600 text-sm mb-4">
+        Découvrez 200 pokémons avec leurs statistiques,
+        types, capacités et images officielles issues
+        de la PokéAPI.
+      </p>
+      <a
+        routerLink="/pokemons"
+        class="inline-block mt-2 text-red-500 font-semibold hover:underline">
+        Explorer les pokémons →
+      </a>
+    </div>
+
+    <!-- Tech -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border-t-4 border-green-500 hover:-translate-y-1 transition">
+      <div class="text-4xl mb-4">⚙️</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">
+        Technologies
+      </h2>
+      <ul class="text-gray-600 text-sm space-y-1">
+        <li>✔ Angular 19 (Standalone)</li>
+        <li>✔ TypeScript</li>
+        <li>✔ Tailwind CSS</li>
+        <li>✔ Routing dynamique</li>
+        <li>✔ APIs REST publiques</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="max-w-7xl mx-auto px-4 pb-20">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+      📊 Tableau de bord récapitulatif
+    </h2>
+
+    <div class="overflow-x-auto bg-white rounded-2xl shadow-lg">
+      <table class="w-full text-sm">
+        <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+          <tr>
+            <th class="px-6 py-4 text-left">Module</th>
+            <th class="px-6 py-4 text-left">Fonctionnalités clés</th>
+            <th class="px-6 py-4 text-left">API utilisée</th>
+            <th class="px-6 py-4 text-left">Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr class="border-t hover:bg-gray-50">
+            <td class="px-6 py-4 font-semibold">Pays</td>
+            <td class="px-6 py-4">
+              Liste, détail, recherche, météo
+            </td>
+            <td class="px-6 py-4">
+              REST Countries + API Météo
+            </td>
+            <td class="px-6 py-4 text-green-600 font-bold">
+              ✔ Actif
+            </td>
+          </tr>
+
+          <tr class="border-t hover:bg-gray-50">
+            <td class="px-6 py-4 font-semibold">Pokémons</td>
+            <td class="px-6 py-4">
+              Liste, détail, statistiques
+            </td>
+            <td class="px-6 py-4">
+              PokéAPI
+            </td>
+            <td class="px-6 py-4 text-green-600 font-bold">
+              ✔ Actif
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
